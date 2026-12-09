@@ -1,0 +1,11 @@
+services:
+  querylens:
+    build: .
+    ports:
+      - "8130:8130"
+    volumes:
+      - querylens-data:/app/data
+    environment:
+      QUERYLENS_DATA_DIR: /app/data
+volumes:
+  querylens-data:

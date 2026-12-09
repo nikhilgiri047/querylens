@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueryLens — SQLite plan workbench</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">QL</span>
+    <div>
+      <h1>QueryLens</h1>
+      <p>Offline SQLite query &amp; index workbench</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <select id="dbSelect" aria-label="Database"></select>
+    <button id="uploadBtn" class="btn ghost" type="button">Open .db</button>
+    <input id="fileInput" type="file" accept=".db,.sqlite,.sqlite3" hidden>
+    <button id="themeBtn" class="btn ghost" type="button" aria-label="Toggle theme">Theme</button>
+    <button id="helpBtn" class="btn ghost" type="button" aria-label="Help">?</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="pane schema-pane" id="schemaPane">
+    <div class="pane-head">
+      <h2>Schema</h2>
+      <button id="refreshSchema" class="icon-btn" type="button" aria-label="Refresh schema">↻</button>
+    </div>
+    <div id="schemaTree" class="schema-tree"></div>
+    <div class="saved-block">
+      <h3>Saved queries</h3>
+      <div id="savedList" class="saved-list"></div>
+    </div>
+  </aside>
+
+  <section class="pane editor-pane">
+    <div class="editor-toolbar">
+      <div class="tabs">
+        <button class="tab active" data-mode="run" type="button">Run</button>
+        <button class="tab" data-mode="explain" type="button">Explain</button>
+        <button class="tab" data-mode="advise" type="button">Advise</button>
+      </div>
+      <div class="editor-actions">
+        <label class="check"><input id="allowWrites" type="checkbox"> writes</label>
+        <button id="runBtn" class="btn primary" type="button">Run (Ctrl+Enter)</button>
+        <button id="clearBtn" class="btn ghost" type="button">Clear</button>
+        <button id="saveBtn" class="btn ghost" type="button">Save</button>
+      </div>
+    </div>
+    <textarea id="sqlEditor" spellcheck="false" placeholder="SELECT ..."></textarea>
+    <div class="statusbar">
+      <span id="statusText">Ready</span>
+      <span id="timingText"></span>
+    </div>
+    <div class="results-wrap">
+      <div class="results-head">
+        <h2>Results</h2>
+        <div class="export-actions">
+          <button id="exportCsv" class="btn ghost small" type="button">CSV</button>
+          <button id="exportJson" class="btn ghost small" type="button">JSON</button>
+        </div>
+      </div>
+      <div id="results" class="results"></div>
+    </div>
+  </section>
+
+  <aside class="pane plan-pane">
+    <div class="pane-head">
+      <h2>Plan &amp; Advisor</h2>
+    </div>
+    <div id="planView" class="plan-view"></div>
+    <div id="advisorView" class="advisor-view"></div>
+    <div id="profileView" class="profile-view"></div>
+  </aside>
+</main>
+
+<dialog id="helpDialog">
+  <h2>Keyboard shortcuts</h2>
+  <ul>
+    <li><kbd>Ctrl/Cmd+Enter</kbd> Run query</li>
+    <li><kbd>Ctrl/Cmd+E</kbd> Explain</li>
+    <li><kbd>Ctrl/Cmd+Shift+A</kbd> Advise</li>
+    <li><kbd>Esc</kbd> Close dialogs / blur</li>
+    <li><kbd>t</kbd> Toggle theme</li>
+    <li><kbd>?</kbd> Help</li>
+  </ul>
+  <button id="closeHelp" class="btn primary" type="button">Close</button>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "querylens",
+  "version": "1.0.0",
+  "description": "QueryLens — offline SQLite query workbench: run SQL, visualize EXPLAIN QUERY PLAN as a tree, profile tables, and trial candidate indexes ephemerally with automatic rollback. One Node process, zero network.",
+  "type": "module",
+  "main": "src/server.js",
+  "bin": { "querylens": "src/cli.js" },
+  "scripts": {
+    "start": "node src/cli.js serve --port 8130",
+    "serve": "node src/cli.js serve",
+    "test": "node --test tests/*.test.js",
+    "lint": "node --check src/server.js && node --check src/cli.js && node --check src/db.js && node --check src/engine.js && node --check static/app.js"
+  },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}
